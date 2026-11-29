@@ -88,7 +88,7 @@ Each successive register holds the previous register's state, so every output ca
 Beyond clock rate and sequence length, a few further controls shape the result:
 
 - **Clock modulation.** The clock can be modulated with pulse-width modulation (PWM), or the trigger pulses of an analog sequencer, so the texture shifts continuously instead of sitting at a fixed rate.
-- **Coupled LFSRs.** Feeding the pseudorandom bit stream of a second LFSR into the clock input of the first couples the two registers; two LFSRs at different clock rates build markedly more complex, less predictable rhythms. This is the same coupling later built into the custom chip.
+- **Coupled LFSRs.** Feeding the pseudorandom bit stream of a second LFSR into the clock input of the first couples the two registers; two LFSRs at different clock rates build markedly more complex, less predictable rhythms. A related coupling is built into the custom chip (see below).
 - **Freezing the feedback.** Stopping the feedback and letting the stored bits rotate shortens the active sequence and breaks smaller loops out of a longer one.
 
 In one two-channel demonstration, a 31-stage and a 29-stage maximum-length sequence (lengths 2,147,483,647 and 536,870,911) clocked at 5&nbsp;Hz interlock into cross-rhythms that read as far less random than either sequence alone.
@@ -122,11 +122,11 @@ The compressed source files are in [`assets/video/`](assets/video/).
 
 **FPGA.** An iCE40 FPGA (the same device family Tiny Tapeout uses for its FPGA work) provides a reconfigurable, scalable route. The logic-gate structure can be multiplied and elaborated in place: many parallel LFSRs, longer registers, and richer coupled feedback, all without re-spinning physical hardware, which suits larger and more complex multichannel setups.
 
-**Custom silicon.** The LFSR core re-implemented as a real chip in Verilog and laid out by the open-source flow (LibreLane) on the SKY130 process via [Tiny Tapeout](https://tinytapeout.com). The first build passed all Tiny Tapeout prechecks, with an added de Bruijn feedback modification (full 2&#8319; sequences) and a coupled modulator LFSR for pseudorandom output-tap hopping. This layout is a work in progress, not the final version. Chip repository: **[SCLW/tt-lfsr32](https://github.com/SCLW/tt-lfsr32)**.
+**Custom silicon.** The LFSR is re-implemented as a real chip in Verilog, laid out by the open-source flow (LibreLane) on the SKY130 process and submitted via [Tiny Tapeout](https://tinytapeout.com) to the TTSKY26e shuttle (chips expected mid-2027). The design, *Dual Cross-Coupled LFSR*, contains two 32-stage LFSRs, each with its own external clock and two 32:1 multiplexers: one sets the register length, the other the feedback tap. The select bits of each multiplexer come from the other register, so each register keeps changing the other's length and tap. The ratio of the two clocks shapes the result, from clicks and rhythms to stuttering loops, tones and noise. Eleven phase-shifted stages are brought out in parallel for multichannel use. Two gate inputs let the bit streams of other modules enter the feedback, so several chips, FPGAs or discrete circuits can be chained, branched or closed into a ring. A Pmod adapter board is planned, with two potentiometer-controlled oscillators as clocks, touch fields to hold the multiplexer settings, and connectors for coupling modules. Chip repository: **[SCLW/tt-lfsr32](https://github.com/SCLW/tt-lfsr32)**.
 
-![GDS layout render of the LFSR chip on Tiny Tapeout](assets/img/chip_render.jpg)
+![GDS layout render of the Dual Cross-Coupled LFSR chip on Tiny Tapeout](assets/img/chip_render_dual_lfsr.png)
 
-*GDS layout render of the 32-stage LFSR core on Tiny Tapeout (SKY130). Work in progress, not the final layout.*
+*GDS layout render of the Dual Cross-Coupled LFSR as submitted to Tiny Tapeout TTSKY26e (SKY130, one tile).*
 <br>
 
 ## Further work
