@@ -8,6 +8,11 @@ This repository is a concept overview of the approach: what it is, how it works,
 
 > Status: ongoing research project. Presented at AudioMostly 2022 (St.&nbsp;Pölten).
 
+https://github.com/user-attachments/assets/54037cd0-d22e-498c-8cd8-bffbee6dd3ff
+
+*Visualization with sound of the custom-silicon version (see [Implementation](#implementation)): the layout of the chip, where every logic cell and wire shows its logic state. Simulated from the gate netlist.*
+<br>
+
 <picture>
   <source media="(prefers-color-scheme: dark)"  srcset="assets/img/diagrams/architecture-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/img/diagrams/architecture-light.svg">
