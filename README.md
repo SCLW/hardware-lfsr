@@ -10,7 +10,7 @@ This repository is a concept overview of the approach: what it is, how it works,
 
 https://github.com/user-attachments/assets/54037cd0-d22e-498c-8cd8-bffbee6dd3ff
 
-*Visualization with sound of the custom-silicon version (see [Implementation](#implementation)): the layout of the chip, where every logic cell and wire shows its logic state. Simulated from the gate netlist.*
+*Visualization with sound (the player starts muted) of the custom-silicon version (see [Implementation](#implementation)): the layout of the chip, where every logic cell and wire shows its logic state. Simulated from the gate netlist.*
 <br>
 
 <picture>
