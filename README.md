@@ -26,9 +26,9 @@ https://github.com/user-attachments/assets/54037cd0-d22e-498c-8cd8-bffbee6dd3ff
 
 Logic chips are a familiar material in electronic music, where they have long been used to build oscillators, sequencers and noise sources. This project uses one such circuit, the linear feedback shift register, as the basis for both sound synthesis and spatial composition at once.
 
-Working in hardware rather than software is a deliberate choice. There is no buffering latency, so the system reacts immediately to events; modulation can run well into the MHz range, far above any audio sample rate; and, most important here, a large number of register outputs (more than 32) are directly accessible in parallel for multichannel use. Because each output is a phase-shifted copy of the same sequence, changing the sound necessarily changes how it is distributed in space. Sound and space are two readings of the same circuit.
+Working in hardware rather than software is a deliberate choice. There is no buffering latency, so the system reacts immediately to events; modulation can run well into the MHz range, far above any audio sample rate; and, most important here, a large number of register outputs (more than 32) are directly accessible in parallel for multichannel use. Because each output is a phase-shifted copy of the same sequence, changing the sound necessarily changes how it is distributed in space.
 
-The sonic range is wide: from individual clicks at slow clock rates, through grainy textures and stuttering tonal loops, to pink and white noise at high rates.
+The sonic range is wide: from individual clicks at slow clock rates, through grainy textures and stuttering tonal loops, to noise at high rates, white when the clock runs well above the audio range and darker, as if low-pass filtered, when it is lowered.
 
 ## Principle of operation
 
@@ -93,14 +93,12 @@ Each successive register holds the previous register's state, so every output ca
 Beyond clock rate and sequence length, a few further controls shape the result:
 
 - **Clock modulation.** The clock can be modulated with pulse-width modulation (PWM), or the trigger pulses of an analog sequencer, so the texture shifts continuously instead of sitting at a fixed rate.
-- **Coupled LFSRs.** Feeding the pseudorandom bit stream of a second LFSR into the clock input of the first couples the two registers; two LFSRs at different clock rates build markedly more complex, less predictable rhythms. A related coupling is built into the custom chip (see below).
+- **Coupled LFSRs.** Feeding the pseudorandom bit stream of a second LFSR into the clock input of the first couples the two registers: the first then advances in the irregular rhythm of the second. A related coupling is built into the custom chip (see below).
 - **Freezing the feedback.** Stopping the feedback and letting the stored bits rotate shortens the active sequence and breaks smaller loops out of a longer one.
-
-In one two-channel demonstration, a 31-stage and a 29-stage maximum-length sequence (lengths 2,147,483,647 and 536,870,911) clocked at 5&nbsp;Hz interlock into cross-rhythms that read as far less random than either sequence alone.
 
 ## Demonstrations
 
-Short clips of the running system, with sound. The first shows the signals on an oscilloscope. The second shows the level meters of the MOTU audio interface and keeps their unusually wide format.
+Short clips of the running system, with sound. The first shows the signals on an oscilloscope. The second shows the level meters of the MOTU audio interface.
 
 **Aperiodic sequence** (taps 30 and 27, varying clock rate, 8 speakers, one LFSR):
 
@@ -110,7 +108,7 @@ https://github.com/user-attachments/assets/44be029f-75d0-41b2-8735-06d533b2976a
 
 https://github.com/user-attachments/assets/4ab66972-c502-4622-a475-0d26bd8bbea4
 
-The compressed source files are in [`assets/video/`](assets/video/).
+The clips are also in [`assets/video/`](assets/video/).
 
 ## Implementation
 
@@ -125,9 +123,9 @@ The compressed source files are in [`assets/video/`](assets/video/).
 *Board layout from the discrete-logic prototype.*
 <br>
 
-**FPGA.** An iCE40 FPGA (the same device family Tiny Tapeout uses for its FPGA work) provides a reconfigurable, scalable route. The logic-gate structure can be multiplied and elaborated in place: many parallel LFSRs, longer registers, and richer coupled feedback, all without re-spinning physical hardware, which suits larger and more complex multichannel setups.
+**FPGA.** An iCE40 FPGA provides a reconfigurable, scalable route. The logic-gate structure can be multiplied and elaborated in place: many parallel LFSRs, longer registers, and richer coupled feedback, all without re-spinning physical hardware, which suits larger and more complex multichannel setups.
 
-**Custom silicon.** The LFSR is re-implemented as a real chip in Verilog, laid out by the open-source flow (LibreLane) on the SKY130 process and submitted via [Tiny Tapeout](https://tinytapeout.com) to the TTSKY26e shuttle (chips expected mid-2027). The design, *Dual Cross-Coupled LFSR*, contains two 32-stage LFSRs, each with its own external clock and two 32:1 multiplexers: one sets the register length, the other the feedback tap. The select bits of each multiplexer come from the other register, so each register keeps changing the other's length and tap. The ratio of the two clocks shapes the result, from clicks and rhythms to stuttering loops, tones and noise. Eleven phase-shifted stages are brought out in parallel for multichannel use. Two gate inputs let the bit streams of other modules enter the feedback, so several chips, FPGAs or discrete circuits can be chained, branched or closed into a ring. A Pmod adapter board is planned, with two potentiometer-controlled oscillators as clocks, touch fields to hold the multiplexer settings, and connectors for coupling modules. Chip repository: **[SCLW/tt-lfsr32](https://github.com/SCLW/tt-lfsr32)**.
+**Custom silicon.** The LFSR is re-implemented in Verilog as a chip, laid out by the open-source flow (LibreLane) on the SKY130 process and submitted via [Tiny Tapeout](https://tinytapeout.com) to the TTSKY26e shuttle (chips expected mid-2027). The design, *Dual Cross-Coupled LFSR*, contains two 32-stage LFSRs, each with its own external clock and two 32:1 multiplexers: one sets the register length, the other the feedback tap. The select bits of each multiplexer come from the other register, so each register keeps changing the other's length and tap. The ratio of the two clocks shapes the result, from clicks and rhythms to stuttering loops, tones and noise. Eleven phase-shifted stages are brought out in parallel for multichannel use. Two gate inputs let the bit streams of other modules enter the feedback, so several chips, FPGAs or discrete circuits can be chained, branched or closed into a ring. A Pmod adapter board is planned, with two potentiometer-controlled oscillators as clocks, touch fields to hold the multiplexer settings, and connectors for coupling modules. Chip repository: **[SCLW/tt-lfsr32](https://github.com/SCLW/tt-lfsr32)**.
 
 ![GDS layout render of the Dual Cross-Coupled LFSR chip on Tiny Tapeout](assets/img/chip_render_dual_lfsr.png)
 
