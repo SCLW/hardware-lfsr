@@ -100,11 +100,11 @@ In one two-channel demonstration, a 31-stage and a 29-stage maximum-length seque
 
 ## Demonstrations
 
-Short clips of the running system, with sound. (The second clip keeps its unusually wide, oscilloscope-style format.)
+Short clips of the running system, with sound. The first shows the signals on an oscilloscope. The second shows the level meters of the MOTU audio interface and keeps their unusually wide format.
 
 **Aperiodic sequence** (taps 30 and 27, varying clock rate, 8 speakers, one LFSR):
 
-https://github.com/user-attachments/assets/fcb2e124-fce3-4289-be17-752d0ce55ec4
+https://github.com/user-attachments/assets/44be029f-75d0-41b2-8735-06d533b2976a
 
 **Periodic sequences** (taps 12-8 and 9-7, 10&nbsp;Hz and 60&nbsp;Hz, 16 speakers, two LFSRs):
 
